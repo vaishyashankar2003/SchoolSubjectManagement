@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans 
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context 
+           http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <context:component-scan base-package="com.example.school" />
+    
+    <bean id="subject1" class="com.example.school.Subject">
+        <constructor-arg value="MTH101" />
+        <constructor-arg value="Mathematics" />
+    </bean>
+
+    <bean id="teacher" class="com.example.school.Teacher">
+        <property name="teacherName" value="Mr. Sharma" />
+        <property name="classesHandled">
+            <list>
+                <value>10A</value>
+                <value>10B</value>
+            </list>
+        </property>
+        <property name="subjectExperience">
+            <map>
+                <entry key="Mathematics" value="8" />
+                <entry key="Science" value="5" />
+            </map>
+        </property>
+    </bean>
+</beans>
